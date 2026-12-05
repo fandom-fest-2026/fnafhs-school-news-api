@@ -1,0 +1,14 @@
+using FnafhsSchoolNews.Domain.Editorial;
+
+namespace FnafhsSchoolNews.Application.Editorial;
+
+public sealed record ArticleSearch(bool PublishedOnly, Guid? AuthorId, string? Category, int Offset, int Limit);
+public sealed record ArticlePage(IReadOnlyList<Article> Items, int Total, int Offset, int Limit);
+
+public interface IArticleRepository
+{
+    Task<Article?> FindAsync(Guid id, CancellationToken cancellationToken);
+    Task<ArticlePage> SearchAsync(ArticleSearch search, CancellationToken cancellationToken);
+    Task AddAsync(Article article, CancellationToken cancellationToken);
+    Task SaveReviewAsync(Article article, string expectedStatus, CancellationToken cancellationToken);
+}

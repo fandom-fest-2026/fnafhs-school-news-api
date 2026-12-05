@@ -1,0 +1,38 @@
+@baseUrl = http://127.0.0.1:5080
+@accessToken = REEMPLAZAR_CON_TOKEN_DEL_PROYECTO_DE_PRUEBAS
+@articleId = REEMPLAZAR_CON_ID_CREADO
+
+### Estado del proceso
+GET {{baseUrl}}/health/live
+
+### Feed publicado
+GET {{baseUrl}}/api/v1/articles?limit=20&offset=0
+
+### Identidad validada
+GET {{baseUrl}}/api/v1/auth/me
+Authorization: Bearer {{accessToken}}
+
+### Enviar como pendiente; autor y estado los decide el servidor
+POST {{baseUrl}}/api/v1/articles
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "title": "Actividad de la comunidad",
+  "subtitle": "Una propuesta para todos",
+  "content": "Este es el contenido de una publicación para revisar en el entorno local.",
+  "category": "noticia",
+  "dayOfWeek": "sabado",
+  "editionDate": "2026-12-05"
+}
+
+### Publicaciones propias
+GET {{baseUrl}}/api/v1/articles/mine
+Authorization: Bearer {{accessToken}}
+
+### Revisar: requiere token con permiso editorial administrado
+POST {{baseUrl}}/api/v1/articles/{{articleId}}/review
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{ "decision": "approved" }
