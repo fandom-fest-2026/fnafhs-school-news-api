@@ -1,0 +1,268 @@
+[
+  {
+    "key": "clasicos",
+    "slug": "clasicos",
+    "name": "Los clásicos",
+    "tagline": "Las primeras voces del campus",
+    "description": "Freddy, Chica, Bonnie, Foxy, Golden y Shadow. Una casa, seis personajes para elegir.",
+    "color": "#c2884a",
+    "image": "personajes/Freedy.png",
+    "characters": [
+      {
+        "key": "Freedy",
+        "name": "Freddy",
+        "alias": "",
+        "description": "Los showmen del campus",
+        "image": "personajes/Freedy.png"
+      },
+      {
+        "key": "ann_chica",
+        "name": "Chica",
+        "alias": "",
+        "description": "Energía a mil, voz a todo volumen",
+        "image": "personajes/ann_chica.png"
+      },
+      {
+        "key": "bonnie",
+        "name": "Bonnie",
+        "alias": "",
+        "description": "Guitarras, ritmo y buena onda",
+        "image": "personajes/bonnie.png"
+      },
+      {
+        "key": "foxy",
+        "name": "Foxy",
+        "alias": "",
+        "description": "Rebeldes con mucho estilo",
+        "image": "personajes/foxy.png"
+      },
+      {
+        "key": "golden",
+        "name": "Golden",
+        "alias": "",
+        "description": "Tranquilos, tímidos y llenos de talento",
+        "image": "personajes/golden.png"
+      },
+      {
+        "key": "shadow",
+        "name": "Shadow",
+        "alias": "",
+        "description": "Los silenciosos que cantan en las sombras",
+        "image": "personajes/shadow.png"
+      }
+    ]
+  },
+  {
+    "key": "meg",
+    "slug": "toys",
+    "name": "Los Toys",
+    "tagline": "Color, ritmo y mucha ternura",
+    "description": "Meg lidera a los Toys con voz, teclado y guitarra eléctrica. Y cuando toca subir el volumen, Spring llega con sus rimas a darles una mano.",
+    "color": "#3da5ff",
+    "image": "personajes/meg.png",
+    "characters": [
+      {
+        "key": "meg",
+        "name": "Meg",
+        "alias": "Mangle",
+        "description": "Voz principal y líder.",
+        "image": "personajes/meg.png"
+      },
+      {
+        "key": "joy",
+        "name": "Joy",
+        "alias": "",
+        "description": "Teclado y segunda voz.",
+        "image": "personajes/joy.png"
+      },
+      {
+        "key": "bon",
+        "name": "Bon",
+        "alias": "",
+        "description": "Guitarra eléctrica.",
+        "image": "personajes/bon.png"
+      },
+      {
+        "key": "spring",
+        "name": "Spring",
+        "alias": "Springtrap",
+        "description": "Rapero y amigo cercano de la banda (les ayuda en sus presentaciones).",
+        "image": "personajes/spring.png"
+      }
+    ]
+  },
+  {
+    "key": "deuz",
+    "slug": "nightmare",
+    "name": "Los Nightmare",
+    "tagline": "Pesadillas hechas música",
+    "description": "Deuz manda al frente de una banda con guitarra, batería y bajo. Toddy se sumó por obligación en la competencia, y aun así sube al escenario con ellos.",
+    "color": "#d6283a",
+    "image": "personajes/deuz.png",
+    "characters": [
+      {
+        "key": "deuz",
+        "name": "Deuz",
+        "alias": "",
+        "description": "Voz principal y líder.",
+        "image": "personajes/deuz.png"
+      },
+      {
+        "key": "onnie",
+        "name": "Onnie",
+        "alias": "",
+        "description": "Guitarra eléctrica.",
+        "image": "personajes/onnie.png"
+      },
+      {
+        "key": "oxy",
+        "name": "Oxy",
+        "alias": "",
+        "description": "Batería.",
+        "image": "personajes/oxy.png"
+      },
+      {
+        "key": "maggie",
+        "name": "Maggie",
+        "alias": "",
+        "description": "Bajo.",
+        "image": "personajes/maggie.png"
+      },
+      {
+        "key": "toddy",
+        "name": "Toddy",
+        "alias": "",
+        "description": "Integrante añadida por obligación en la competencia (no toca un instrumento fijo).",
+        "image": "personajes/toddy.png"
+      }
+    ]
+  },
+  {
+    "key": "abby",
+    "slug": "funtime",
+    "name": "Los Funtime",
+    "tagline": "Pop, brillo y coreografía",
+    "description": "Abby lidera a un grupo estilo idol / pop donde las voces se apoyan entre sí y la coreografía no se negocia.",
+    "color": "#ff5fa8",
+    "image": "personajes/abby.png",
+    "characters": [
+      {
+        "key": "abby",
+        "name": "Abby",
+        "alias": "",
+        "description": "Voz y líder del grupo.",
+        "image": "personajes/abby.png"
+      },
+      {
+        "key": "felix",
+        "name": "Félix",
+        "alias": "",
+        "description": "Voz y apoyo vocal.",
+        "image": "personajes/felix.png"
+      },
+      {
+        "key": "fede",
+        "name": "Fede",
+        "alias": "",
+        "description": "Voz y apoyo vocal.",
+        "image": "personajes/fede.png"
+      },
+      {
+        "key": "lily",
+        "name": "Lily",
+        "alias": "",
+        "description": "Voz y coreografía (forman un grupo estilo idol / pop).",
+        "image": "personajes/lily.png"
+      }
+    ]
+  },
+  {
+    "key": "loon",
+    "slug": "idol-duo",
+    "name": "Idol Dúo Music",
+    "tagline": "Dos voces, un solo escenario",
+    "description": "Loon y Bombón son un dúo de pura voz y canto. Sin banda detrás: solo dos personas y mucha armonía.",
+    "color": "#35d0b8",
+    "image": "personajes/loon.png",
+    "characters": [
+      {
+        "key": "loon",
+        "name": "Loon",
+        "alias": "",
+        "description": "Voz y canto.",
+        "image": "personajes/loon.png"
+      },
+      {
+        "key": "usagi",
+        "name": "Usagi Bon",
+        "alias": "Bombón",
+        "description": "Voz y canto.",
+        "image": "personajes/usagi.png"
+      }
+    ]
+  },
+  {
+    "key": "puppet",
+    "slug": "mai-y-puppet",
+    "name": "Grupo de Mai y Puppet",
+    "tagline": "Teatro, música y misterio",
+    "description": "Puppet participa en el evento con un acto teatral y musical, y Mai siempre está a su lado con sus coreografías.",
+    "color": "#7a8aa8",
+    "image": "personajes/puppet.png",
+    "characters": [
+      {
+        "key": "puppet",
+        "name": "Puppet",
+        "alias": "",
+        "description": "Participa en el evento con un acto teatral/musical.",
+        "image": "personajes/puppet.png"
+      },
+      {
+        "key": "may",
+        "name": "Mai",
+        "alias": "Marionette",
+        "description": "Acompaña a Puppet en sus presentaciones y coreografías.",
+        "image": "personajes/may.png"
+      }
+    ]
+  },
+  {
+    "key": "towntrap",
+    "slug": "organizadores",
+    "name": "Organizadores y antagonistas",
+    "tagline": "Quienes organizan el evento… y quienes lo complican",
+    "description": "Detrás del Evento de Primavera hay quien lo organiza y quien lo sabotea desde las sombras. Aquí están los dos bandos.",
+    "color": "#6fbf4a",
+    "image": "personajes/towntrap.png",
+    "characters": [
+      {
+        "key": "towntrap",
+        "name": "Towntrap",
+        "alias": "",
+        "description": "Organizador del Evento de Primavera.",
+        "image": "personajes/towntrap.png"
+      },
+      {
+        "key": "eak",
+        "name": "Eak",
+        "alias": "",
+        "description": "Co-organizador y asistente de Towntrap.",
+        "image": "personajes/eak.png"
+      },
+      {
+        "key": "owynn",
+        "name": "Owynn",
+        "alias": "",
+        "description": "Antagonista principal e infiltrado en el evento.",
+        "image": "personajes/owynn.png"
+      },
+      {
+        "key": "cami",
+        "name": "Cami",
+        "alias": "Taath",
+        "description": "Antagonista misteriosa que controla a otros personajes.",
+        "image": "personajes/cami.png"
+      }
+    ]
+  }
+]

@@ -12,9 +12,16 @@ public sealed class ArchitectureTests
 
     [Theory]
     [InlineData("Editorial.Domain")]
+    [InlineData("Community.Domain")]
+    [InlineData("Bands.Domain")]
+    [InlineData("Departments.Domain")]
+    [InlineData("SeasonalEvents.Domain")]
     [InlineData("Shared.Domain")]
     [InlineData("Editorial.Application")]
     [InlineData("IdentityAndAccess.Application")]
+    [InlineData("Community.Application")]
+    [InlineData("Bands.Application")]
+    [InlineData("Departments.Application")]
     [InlineData("Shared.Application")]
     public void Inner_layers_do_not_depend_on_adapters_or_frameworks(string layer)
     {
@@ -34,11 +41,15 @@ public sealed class ArchitectureTests
     [Theory]
     [InlineData("Editorial")]
     [InlineData("IdentityAndAccess")]
+    [InlineData("Community")]
+    [InlineData("Bands")]
+    [InlineData("Departments")]
+    [InlineData("SeasonalEvents")]
     [InlineData("Shared")]
     public void Contexts_only_use_the_explicit_identity_contracts_across_boundaries(string context)
     {
         var forbidden = Contexts.Where(other => other != context)
-            .SelectMany(other => context == "Editorial" && other == "IdentityAndAccess"
+            .SelectMany(other => context != "Shared" && other == "IdentityAndAccess"
                 // Editorial consumes the verified actor contract and the claims facade, never the provider.
                 ? new[] { $"{Root}.{other}.Domain", $"{Root}.{other}.Infrastructure", $"{Root}.{other}.Interfaces.REST" }
                 : new[] { $"{Root}.{other}" })
@@ -51,6 +62,10 @@ public sealed class ArchitectureTests
     [Theory]
     [InlineData("Editorial")]
     [InlineData("IdentityAndAccess")]
+    [InlineData("Community")]
+    [InlineData("Bands")]
+    [InlineData("Departments")]
+    [InlineData("SeasonalEvents")]
     public void Infrastructure_does_not_call_http_controllers(string context) =>
         AssertArchitecture(Types.InAssembly(typeof(Article).Assembly).That()
             .ResideInNamespace($"{Root}.{context}.Infrastructure").ShouldNot()

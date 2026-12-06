@@ -16,6 +16,10 @@ public sealed class PostgresArticleRepository(EditorialDbContext db) : IArticleR
         if (search.PublishedOnly) query = query.Where(a => a.Status == Article.Published);
         if (search.AuthorId is { } author) query = query.Where(a => a.AuthorId == author);
         if (search.Category is { } category) query = query.Where(a => a.Category == category);
+        if (search.PendingOnly) query = query.Where(a => a.Status == Article.Pending);
+        if (search.Day is { } day) query = query.Where(a => a.DayOfWeek == day);
+        if (search.EditionDate is { } date) query = query.Where(a => a.EditionDate == date);
+        if (search.Query is { } text) query = query.Where(a => a.Title.ToLower().Contains(text.ToLower()) || a.Content.ToLower().Contains(text.ToLower()));
         var total = await query.CountAsync(ct);
         var items = await query.OrderByDescending(a => a.CreatedAt).ThenByDescending(a => a.Id)
             .Skip(search.Offset).Take(search.Limit).ToArrayAsync(ct);

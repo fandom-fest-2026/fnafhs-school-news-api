@@ -5,6 +5,11 @@ using FnafhsSchoolNews.Api.Shared.Infrastructure.Configuration;
 using FnafhsSchoolNews.Api.Shared.Interfaces.REST;
 using FnafhsSchoolNews.Api.Editorial;
 using FnafhsSchoolNews.Api.IdentityAndAccess;
+using FnafhsSchoolNews.Api.Community;
+using FnafhsSchoolNews.Api.Bands;
+using FnafhsSchoolNews.Api.Departments;
+using FnafhsSchoolNews.Api.SeasonalEvents;
+using FnafhsSchoolNews.Api.Shared.Infrastructure.Persistence;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.HttpOverrides;
 using Scalar.AspNetCore;
@@ -21,6 +26,11 @@ builder.Services.AddOpenApi();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddEditorialContext(builder.Configuration, builder.Environment);
 builder.Services.AddIdentityAndAccessContext(builder.Configuration, builder.Environment);
+builder.Services.AddModulePersistence(builder.Configuration, builder.Environment);
+builder.Services.AddCommunityContext();
+builder.Services.AddBandsContext();
+builder.Services.AddDepartmentsContext();
+builder.Services.AddSeasonalEventsContext();
 builder.Services.AddHttpsRedirection(options => options.HttpsPort = 443);
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
@@ -39,7 +49,7 @@ if (origins.Any(origin => origin == "*")) throw new InvalidOperationException("C
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 {
     if (origins.Length > 0) policy.WithOrigins(origins).WithHeaders("Authorization", "Content-Type")
-        .WithMethods("GET", "POST", "OPTIONS");
+        .WithMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");
 }));
 builder.Services.AddRateLimiter(options =>
 {

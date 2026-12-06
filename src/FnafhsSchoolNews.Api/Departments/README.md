@@ -1,9 +1,5 @@
-# Departamentos: clubes escolares
+# Departamentos escolares
 
-Límite identificado, todavía sin implementación en la API.
+Siete clubes/equipos con catálogo público y solicitudes explícitas. Los clubes por solicitud requieren revisión; Consejo, Computación y Arte son por designación administrativa. La metadata firmada controla la gestión y no proviene de campos editables de perfil.
 
-Representa clubes de ciencias, computación, deportes, literatura, arte, teatro y otros departamentos. Se definirán sus reglas de participación, responsables y actividades al implementar el módulo. No comparte una entidad de grupo con las casas de Community.
-
-Las bandas tienen su propio contexto Bands, aunque su enlace esté bajo Departamentos en el menú. Las noticias sobre un club se publicarán mediante Editorial.
-
-Las capas Domain, Application, Infrastructure e Interfaces se incorporarán con casos de uso reales. Este README no añade rutas, tablas ni migraciones.
+Se implementan solicitud, consulta propia, salida, revisión y designación. Contenido interno, elecciones y votaciones no están migrados. Los departamentos no comparten una entidad de grupo con casas o bandas.

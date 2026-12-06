@@ -15,7 +15,7 @@ Repositorio: [fandom-fest-2026/fnafhs-school-news-api](https://github.com/fandom
 - Persistencia temporal para ejecutar sin dependencias externas y adaptador PostgreSQL compatible con la tabla `public.articles` del proyecto existente.
 - Pruebas de dominio, casos de uso, validación real de JWT y peticiones HTTP.
 
-**La web actual no se ha conectado a esta API.** Continúa funcionando de forma independiente. Bandas, casas, perfiles completos, departamentos, votos y subida de archivos se incorporarán por módulos; no están implementados todavía en este backend. El SDK y la cuenta real de Supabase no son necesarios para arrancar en modo temporal.
+**La web original continúa independiente.** El nuevo frontend `fnafhs-school-news-application` consume esta API. Ahora se incluyen perfil y afiliación explícita a casas, gestión de bandas, solicitudes de clubes y galería de Navidad. Los catálogos públicos funcionan sin Supabase; las operaciones privadas necesitan un proveedor de identidad de pruebas. Comentarios, votos, contenido interno de clubes y subida de archivos todavía no están migrados. Consulta [la integración de la aplicación](docs/application-integration.md).
 
 ## Stack tecnológico
 
@@ -169,10 +169,10 @@ src/
       Infrastructure/             # Supabase Auth y validación JWT
       Interfaces/                 # REST y fachada de identidad (ACL)
       IdentityAndAccessRegistration.cs
-    Community/                    # Límite documentado: casas, personajes y perfil
-    Departments/                  # Límite documentado: clubes escolares
-    Bands/                        # Límite documentado: bandas y roles musicales
-    SeasonalEvents/               # Límite documentado: especiales como Navidad
+    Community/                    # Casas, personajes, perfil y pertenencia
+    Departments/                  # Clubes y solicitudes de participación
+    Bands/                        # Bandas, integrantes, solicitudes y roles
+    SeasonalEvents/               # Galería pública del especial de Navidad
     Shared/                       # Único Shared, hermano de los contextos
       Domain/
       Application/
@@ -191,18 +191,19 @@ Cada contexto implementado agrupa sus capas. `Domain` y `Application` no depende
 | Periódico escolar, todas las secciones y Colabora | `Editorial` | Envío de texto, feed, filtros y revisión implementados |
 | Noticias, rumores, entrevistas, eventos, avisos, cartas, batallas y ships | Categorías de `Editorial` | Filtro `category`; no son ocho contextos distintos |
 | Acceso y sesión | `IdentityAndAccess` | Implementado; proveedor remoto pendiente de pruebas aisladas |
-| Equipos HS: Los clásicos, Toys, Nightmare, Mai y Puppet, etc. | `Community` | Casas, pertenencia y personaje favorito pendientes |
-| Departamentos: ciencias, computación, deportes, literatura, arte, etc. | `Departments` | Clubes y participación pendientes |
-| Bandas escolares | `Bands` | Contexto separado de casas y clubes; pendiente |
-| Especial de Navidad y futuros especiales | `SeasonalEvents` | Límite propuesto; calendario y participación pendientes |
+| Equipos HS: Los clásicos, Toys, Nightmare, Mai y Puppet, etc. | `Community` | Catálogo, perfil, hasta dos casas y personaje favorito |
+| Departamentos: ciencias, computación, deportes, literatura, arte, etc. | `Departments` | Catálogo, solicitudes, revisión y designación |
+| Bandas escolares | `Bands` | Creación, edición, reclutamiento, solicitudes, salida y disolución |
+| Especial de Navidad y futuros especiales | `SeasonalEvents` | Galería del original; calendario y nuevas participaciones pendientes |
 
-Las carpetas pendientes contienen únicamente una descripción de su alcance, sin endpoints, tablas ni reglas ficticias. Navidad no se activa ni se reprograma desde esta API. `Shared` es soporte transversal, **no un bounded context de negocio**, y no se repite dentro de los demás. Véase [la decisión de arquitectura](docs/architecture.md).
+Cada contexto implementa sus casos de uso y mantiene sus adaptadores. Los catálogos proceden de la referencia actualizada al commit `8e85db6`. Navidad conserva su galería; no se programa una fecha nueva. Los datos de módulos se guardan mediante repositorios propios sobre almacenamiento versionado, descrito en [application-integration.md](docs/application-integration.md). `Shared` es soporte transversal, **no un bounded context de negocio**, y no se repite dentro de los demás. Véase [la decisión de arquitectura](docs/architecture.md).
 
 ## Gitflow
 
 - `main`: referencia de la versión estable recibida del repositorio.
 - `develop`: integración del backend para revisión antes de una entrega estable.
-- `feature/ddd-context-structure`: reorganización por contextos; se publica y se conserva para revisar el cambio integrado en `develop`.
+- `feature/ddd-context-structure`: reorganización por contextos ya integrada.
+- `feature/community-web-integration`: ampliación para conectar la nueva aplicación web; se publica y se integra en `develop` tras pasar CI.
 - Funciones posteriores: `feature/<nombre>` desde `develop`, pruebas, PR e integración en `develop`. Las correcciones ordinarias pueden usar `fix/<nombre>`; `hotfix/<nombre>` se reserva para un fallo urgente de una versión publicada.
 - CI comprueba las ramas `feature/**` y los PR a `develop`. Una entrega estable requiere un paso posterior hacia `main`; esta reorganización no lo hace.
 

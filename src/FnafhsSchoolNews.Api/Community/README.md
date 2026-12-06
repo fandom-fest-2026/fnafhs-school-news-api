@@ -1,9 +1,5 @@
-# Comunidad: Equipos HS y perfil
+# Comunidad: casas y perfil
 
-Límite identificado, todavía sin implementación en la API.
+Catálogo de siete casas, 27 personajes, perfil propio y pertenencia explícita a un máximo de dos casas. Los seis clásicos forman una casa y el personaje favorito pertenece a la primera casa elegida. GET nunca modifica pertenencia. PUT usa el usuario del JWT y una versión esperada.
 
-Equipos HS representa las casas de la comunidad: Los clásicos, Los Toys, Los Nightmare, Mai y Puppet y las demás casas del frontend. El personaje favorito es una elección dentro de una casa; no es otro equipo ni una banda musical.
-
-Se definirán pertenencia, cambio explícito de casa, personaje favorito, perfil y credencial. Consultar una casa no podrá crear ni cambiar la pertenencia. La identidad del miembro provendrá del contrato de IdentityAndAccess.
-
-Las capas Domain, Application, Infrastructure e Interfaces se añadirán con casos de uso reales. Este README no implica que ya existan endpoints, exportación PNG, tablas o migraciones de comunidad.
+Domain mantiene reglas y puertos; Application coordina el caso de uso; Infrastructure carga el catálogo y persiste perfiles; Interfaces aloja REST. No se importan perfiles existentes de Supabase.

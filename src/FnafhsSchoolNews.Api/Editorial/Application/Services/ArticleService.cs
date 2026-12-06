@@ -12,6 +12,19 @@ public sealed class ArticleService(IArticleRepository repository, TimeProvider c
     public Task<ArticlePage> FeedAsync(string? category, int offset, int limit, CancellationToken ct) =>
         repository.SearchAsync(Search(true, null, category, offset, limit), ct);
 
+    public Task<ArticlePage> SearchFeedAsync(string? category, string? query, string? day, DateOnly? date, int offset, int limit, CancellationToken ct)
+    {
+        query = string.IsNullOrWhiteSpace(query) ? null : query.Trim();
+        if (query?.Length > 100) throw new DomainException("La búsqueda admite hasta 100 caracteres.");
+        if (day is not null && !Article.Days.Contains(day)) throw new DomainException("El día no es válido.");
+        return repository.SearchAsync(Search(true, null, category, offset, limit) with { Query = query, Day = day, EditionDate = date }, ct);
+    }
+    public Task<ArticlePage> PendingAsync(Actor actor, int offset, int limit, CancellationToken ct)
+    {
+        if (!actor.CanReview) throw new ForbiddenException();
+        return repository.SearchAsync(Search(false, null, null, offset, limit) with { PendingOnly = true }, ct);
+    }
+
     public Task<ArticlePage> MineAsync(Actor actor, int offset, int limit, CancellationToken ct) =>
         repository.SearchAsync(Search(false, actor.UserId, null, offset, limit), ct);
 

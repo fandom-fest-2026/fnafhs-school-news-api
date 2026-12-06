@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "consejo-estudiantil",
+    "legacyView": "consejo",
+    "name": "Consejo Estudiantil",
+    "icon": "🏛️",
+    "description": "Propuestas, comunicados, actividades y representación del alumnado.",
+    "areas": [
+      "Representar a los estudiantes",
+      "Presentar propuestas de mejora",
+      "Organizar eventos y convivencia"
+    ],
+    "joinMode": "admin_only"
+  },
+  {
+    "slug": "equipo-computacion",
+    "legacyView": "computacion",
+    "name": "Equipo de Computación",
+    "icon": "💻",
+    "description": "Programación, diseño, pruebas y desarrollo tecnológico del colegio.",
+    "areas": [
+      "Programación y desarrollo web",
+      "Diseño digital y pruebas (QA)",
+      "Soporte y proyectos tecnológicos"
+    ],
+    "joinMode": "admin_only"
+  },
+  {
+    "slug": "equipo-arte",
+    "legacyView": "arte",
+    "name": "Equipo de Arte",
+    "icon": "🎨",
+    "description": "Creación artística, concursos, exposiciones y revisión editorial.",
+    "areas": [
+      "Ilustración, pintura y diseño gráfico",
+      "Murales, carteles y exposiciones",
+      "Revisión editorial del periódico escolar"
+    ],
+    "joinMode": "admin_only"
+  },
+  {
+    "slug": "club-ciencias",
+    "legacyView": "ciencias",
+    "name": "Club de Ciencias",
+    "icon": "🔬",
+    "description": "Investigación, experimentos, proyectos y ferias científicas.",
+    "areas": [
+      "Experimentos y demostraciones",
+      "Investigación y divulgación",
+      "Ferias científicas"
+    ],
+    "joinMode": "request"
+  },
+  {
+    "slug": "equipo-deportes",
+    "legacyView": "deportes",
+    "name": "Equipo de Deportes",
+    "icon": "🏅",
+    "description": "Disciplinas, equipos, torneos, calendario y resultados.",
+    "areas": [
+      "Entrenamientos y torneos",
+      "Trabajo en equipo",
+      "Encuentros deportivos"
+    ],
+    "joinMode": "request"
+  },
+  {
+    "slug": "club-literatura",
+    "legacyView": "literatura",
+    "name": "Club de Literatura",
+    "icon": "📚",
+    "description": "Lectura, escritura, poesía y reseñas.",
+    "areas": [
+      "Círculos de lectura",
+      "Escritura creativa",
+      "Debates y recomendaciones"
+    ],
+    "joinMode": "request"
+  },
+  {
+    "slug": "teatro-expresion",
+    "legacyView": "teatro",
+    "name": "Teatro y Expresión",
+    "icon": "🎭",
+    "description": "Obras, audiciones, guiones y presentaciones.",
+    "areas": [
+      "Montaje de obras",
+      "Audiciones y ensayos",
+      "Presentaciones y galas"
+    ],
+    "joinMode": "request"
+  }
+]
