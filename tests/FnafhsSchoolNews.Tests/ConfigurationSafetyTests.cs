@@ -1,4 +1,5 @@
 using FnafhsSchoolNews.Api.IdentityAndAccess;
+using FnafhsSchoolNews.Api.Shared;
 using FnafhsSchoolNews.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,6 +11,21 @@ namespace FnafhsSchoolNews.Tests;
 
 public sealed class ConfigurationSafetyTests
 {
+    [Theory]
+    [InlineData("Supabase:PublishableKey", "UPC 123")]
+    [InlineData("ConnectionStrings:Database", "Host=localhost;Password=UPC 123")]
+    [InlineData("Supabase:Url", "upc 123")]
+    public void Search_markers_cannot_be_used_as_real_configuration(string key, string value)
+    {
+        Assert.Throws<InvalidOperationException>(() => ConfigurationSafety.RejectPlaceholders(Config((key, value))));
+    }
+
+    [Fact]
+    public void Empty_local_configuration_still_allows_the_isolated_mode()
+    {
+        ConfigurationSafety.RejectPlaceholders(Config());
+    }
+
     [Fact]
     public void Production_cannot_start_with_temporary_storage()
     {
