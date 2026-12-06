@@ -2,7 +2,7 @@ name: API checks
 
 on:
   push:
-    branches: [main, develop, 'codex/feature/**']
+    branches: [main, develop, 'feature/**', 'codex/feature/**']
   pull_request:
     branches: [main, develop]
 

@@ -1,5 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <ItemGroup>
-    <ProjectReference Include="../FnafhsSchoolNews.Domain/FnafhsSchoolNews.Domain.csproj" />
-  </ItemGroup>
-</Project>

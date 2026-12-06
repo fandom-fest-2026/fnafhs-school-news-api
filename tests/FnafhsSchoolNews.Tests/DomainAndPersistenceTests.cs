@@ -1,9 +1,10 @@
-using FnafhsSchoolNews.Application.Editorial;
-using FnafhsSchoolNews.Application.IdentityAndAccess;
-using FnafhsSchoolNews.Application.Shared;
-using FnafhsSchoolNews.Domain.Editorial;
-using FnafhsSchoolNews.Domain.Shared;
-using FnafhsSchoolNews.Infrastructure.Editorial;
+using FnafhsSchoolNews.Api.Editorial.Domain.Repositories;
+using FnafhsSchoolNews.Api.Editorial.Application.Services;
+using FnafhsSchoolNews.Api.IdentityAndAccess.Application.Contracts;
+using FnafhsSchoolNews.Api.Shared.Application.Exceptions;
+using FnafhsSchoolNews.Api.Editorial.Domain.Model.Aggregates;
+using FnafhsSchoolNews.Api.Shared.Domain.Exceptions;
+using FnafhsSchoolNews.Api.Editorial.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
@@ -68,12 +69,4 @@ public sealed class DomainAndPersistenceTests
         Assert.Contains("edition_date", sql);
     }
 
-    [Fact]
-    public void Domain_and_application_do_not_reference_infrastructure_or_web_frameworks()
-    {
-        var domain = typeof(Article).Assembly.GetReferencedAssemblies().Select(a => a.Name!).ToArray();
-        Assert.DoesNotContain(domain, name => name.Contains("EntityFramework") || name.Contains("AspNetCore") || name.Contains("Infrastructure"));
-        var application = typeof(ArticleService).Assembly.GetReferencedAssemblies().Select(a => a.Name!).ToArray();
-        Assert.DoesNotContain(application, name => name.Contains("Infrastructure") || name.Contains("FnafhsSchoolNews.Api"));
-    }
 }

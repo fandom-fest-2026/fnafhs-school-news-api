@@ -1,6 +1,6 @@
 # FNAFHS School News API
 
-Backend local de la comunidad FNAFHS, construido como **monolito modular con DDD**. Una sola API ejecuta los módulos; dominio, aplicación e infraestructura están separados en proyectos para controlar sus dependencias.
+Backend de la comunidad FNAFHS, construido como **monolito modular organizado por bounded contexts**, siguiendo la distribución de Vigía. Cada contexto agrupa sus capas y un único `Shared` reúne los elementos transversales. Las pruebas de arquitectura comprueban los límites de dependencias dentro de una sola aplicación ASP.NET Core.
 
 Repositorio: [fandom-fest-2026/fnafhs-school-news-api](https://github.com/fandom-fest-2026/fnafhs-school-news-api).
 
@@ -26,7 +26,7 @@ Repositorio: [fandom-fest-2026/fnafhs-school-news-api](https://github.com/fandom
 | Datos | PostgreSQL con Entity Framework Core y Npgsql |
 | Identidad | Supabase Auth y validación JWT RS256 / ES256 mediante JWKS |
 | Documentación | OpenAPI y Scalar, disponibles en Development |
-| Pruebas | xUnit, WebApplicationFactory y claves RSA creadas únicamente en las pruebas |
+| Pruebas | xUnit, WebApplicationFactory, NetArchTest.Rules y claves RSA temporales |
 | Organización | DDD por contextos, dentro de un monolito modular |
 | Versionado | Gitflow con `main`, `develop` y ramas de trabajo |
 
@@ -157,26 +157,56 @@ La conexión directa de EF utiliza el rol PostgreSQL de su cadena de conexión. 
 
 ```text
 src/
-  FnafhsSchoolNews.Domain/          # Editorial: agregado Article y sus reglas
-  FnafhsSchoolNews.Application/     # Casos de uso, puertos y contexto del actor
-  FnafhsSchoolNews.Infrastructure/  # Repositorios y adaptador de Supabase Auth
-  FnafhsSchoolNews.Api/             # REST, JWT, autorización y composición
+  FnafhsSchoolNews.Api/
+    Editorial/
+      Domain/                     # Article, comandos y contratos de repositorio
+      Application/                # Casos de uso y permisos editoriales
+      Infrastructure/             # Persistencia temporal y PostgreSQL
+      Interfaces/REST/            # Controlador y recursos HTTP
+      EditorialRegistration.cs
+    IdentityAndAccess/
+      Application/Contracts/      # Actor verificado, sesión y puerto de identidad
+      Infrastructure/             # Supabase Auth y validación JWT
+      Interfaces/                 # REST y fachada de identidad (ACL)
+      IdentityAndAccessRegistration.cs
+    Community/                    # Límite documentado: casas, personajes y perfil
+    Departments/                  # Límite documentado: clubes escolares
+    Bands/                        # Límite documentado: bandas y roles musicales
+    SeasonalEvents/               # Límite documentado: especiales como Navidad
+    Shared/                       # Único Shared, hermano de los contextos
+      Domain/
+      Application/
+      Infrastructure/
+      Interfaces/
+    Program.cs                    # Composición de la aplicación
 tests/
-  FnafhsSchoolNews.Tests/           # Pruebas aisladas e integración HTTP
+  FnafhsSchoolNews.Tests/          # Dominio, HTTP, seguridad y arquitectura
 ```
 
-Las carpetas dentro de cada proyecto agrupan los contextos. `Domain` no depende de ASP.NET, EF o Supabase. `Application` depende del dominio y de contratos; `Infrastructure` implementa esos contratos. El servidor compone las dependencias.
+Cada contexto implementado agrupa sus capas. `Domain` y `Application` no dependen de ASP.NET, EF o Supabase. El contrato de repositorio pertenece al dominio; infraestructura lo implementa. Cada registro de contexto compone sus dependencias y `Program.cs` los invoca. Identidad delega las cuentas a Supabase: todavía no requiere un agregado propio ni una carpeta vacía `Domain`.
 
-Editorial e Identidad y acceso tienen funcionalidad en esta versión. Comunidad, Bandas y Departamentos son los siguientes límites a desarrollar; no se han creado carpetas vacías que aparenten una implementación. Véase [la decisión de arquitectura](docs/architecture.md).
+| Navegación de la comunidad | Contexto del backend | Estado |
+| --- | --- | --- |
+| Colegio y Acerca | Vistas informativas; no necesitan un contexto propio | Frontend existente |
+| Periódico escolar, todas las secciones y Colabora | `Editorial` | Envío de texto, feed, filtros y revisión implementados |
+| Noticias, rumores, entrevistas, eventos, avisos, cartas, batallas y ships | Categorías de `Editorial` | Filtro `category`; no son ocho contextos distintos |
+| Acceso y sesión | `IdentityAndAccess` | Implementado; proveedor remoto pendiente de pruebas aisladas |
+| Equipos HS: Los clásicos, Toys, Nightmare, Mai y Puppet, etc. | `Community` | Casas, pertenencia y personaje favorito pendientes |
+| Departamentos: ciencias, computación, deportes, literatura, arte, etc. | `Departments` | Clubes y participación pendientes |
+| Bandas escolares | `Bands` | Contexto separado de casas y clubes; pendiente |
+| Especial de Navidad y futuros especiales | `SeasonalEvents` | Límite propuesto; calendario y participación pendientes |
 
-## Gitflow local
+Las carpetas pendientes contienen únicamente una descripción de su alcance, sin endpoints, tablas ni reglas ficticias. Navidad no se activa ni se reprograma desde esta API. `Shared` es soporte transversal, **no un bounded context de negocio**, y no se repite dentro de los demás. Véase [la decisión de arquitectura](docs/architecture.md).
+
+## Gitflow
 
 - `main`: referencia de la versión estable recibida del repositorio.
-- `develop`: integración del trabajo revisable en este equipo.
-- `codex/feature/api-foundation`: rama de trabajo para esta primera implementación, integrada en develop al terminar las comprobaciones.
-- Funciones posteriores: ramas desde `develop`, revisión y posterior integración. Una entrega estable se prepara antes de pasar a `main`.
+- `develop`: integración del backend para revisión antes de una entrega estable.
+- `feature/ddd-context-structure`: reorganización por contextos; se publica y se conserva para revisar el cambio integrado en `develop`.
+- Funciones posteriores: `feature/<nombre>` desde `develop`, pruebas, PR e integración en `develop`. Las correcciones ordinarias pueden usar `fix/<nombre>`; `hotfix/<nombre>` se reserva para un fallo urgente de una versión publicada.
+- CI comprueba las ramas `feature/**` y los PR a `develop`. Una entrega estable requiere un paso posterior hacia `main`; esta reorganización no lo hace.
 
-Los commits siguen Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `build:` y `chore:` según el cambio. Las integraciones de ramas usan `chore(gitflow): ...`. Las credenciales reales nunca forman parte de esos commits.
+Los commits siguen Conventional Commits: `feat:`, `fix:`, `refactor:`, `docs:`, `test:`, `build:` y `chore:` según el cambio. La reorganización usa `refactor(architecture): ...`; las integraciones usan `chore(gitflow): ...`. Las credenciales reales nunca forman parte de esos commits.
 
 El código de integración se publica en `develop` cuando se autoriza su revisión. `main` conserva la base estable hasta preparar una entrega. La API necesita alojamiento que ejecute .NET cuando se decida desplegar; GitHub Pages solo sirve el frontend estático. Subir el código no despliega la API ni cambia la base de datos.
 

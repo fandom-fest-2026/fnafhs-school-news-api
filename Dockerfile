@@ -1,9 +1,6 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /source
 COPY global.json Directory.Build.props ./
-COPY src/FnafhsSchoolNews.Domain/FnafhsSchoolNews.Domain.csproj src/FnafhsSchoolNews.Domain/
-COPY src/FnafhsSchoolNews.Application/FnafhsSchoolNews.Application.csproj src/FnafhsSchoolNews.Application/
-COPY src/FnafhsSchoolNews.Infrastructure/FnafhsSchoolNews.Infrastructure.csproj src/FnafhsSchoolNews.Infrastructure/
 COPY src/FnafhsSchoolNews.Api/FnafhsSchoolNews.Api.csproj src/FnafhsSchoolNews.Api/
 RUN dotnet restore src/FnafhsSchoolNews.Api/FnafhsSchoolNews.Api.csproj
 COPY src/ src/
