@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text;
-using FnafhsSchoolNews.Application.Shared;
-using FnafhsSchoolNews.Infrastructure.IdentityAndAccess;
+using FnafhsSchoolNews.Api.Shared.Application.Exceptions;
+using FnafhsSchoolNews.Api.IdentityAndAccess.Infrastructure.Supabase;
 using Microsoft.Extensions.Options;
 using Xunit;
 

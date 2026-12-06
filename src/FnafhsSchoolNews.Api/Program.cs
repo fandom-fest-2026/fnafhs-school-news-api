@@ -1,10 +1,10 @@
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using System.Net;
+using FnafhsSchoolNews.Api.Shared.Infrastructure.Configuration;
+using FnafhsSchoolNews.Api.Shared.Interfaces.REST;
+using FnafhsSchoolNews.Api.Editorial;
 using FnafhsSchoolNews.Api.IdentityAndAccess;
-using FnafhsSchoolNews.Api.Shared;
-using FnafhsSchoolNews.Application.Editorial;
-using FnafhsSchoolNews.Infrastructure;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.HttpOverrides;
 using Scalar.AspNetCore;
@@ -19,9 +19,8 @@ builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ApiExceptionHandler>();
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddScoped<ArticleService>();
-builder.Services.AddInfrastructure(builder.Configuration, builder.Environment);
-builder.Services.AddCommunityAuthentication(builder.Configuration, builder.Environment);
+builder.Services.AddEditorialContext(builder.Configuration, builder.Environment);
+builder.Services.AddIdentityAndAccessContext(builder.Configuration, builder.Environment);
 builder.Services.AddHttpsRedirection(options => options.HttpsPort = 443);
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {

@@ -1,6 +1,6 @@
-using FnafhsSchoolNews.Api.IdentityAndAccess;
-using FnafhsSchoolNews.Api.Shared;
-using FnafhsSchoolNews.Infrastructure;
+using FnafhsSchoolNews.Api.Shared.Infrastructure.Configuration;
+using FnafhsSchoolNews.Api.Editorial;
+using FnafhsSchoolNews.Api.IdentityAndAccess.Infrastructure.Authentication;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
@@ -30,7 +30,7 @@ public sealed class ConfigurationSafetyTests
     public void Production_cannot_start_with_temporary_storage()
     {
         var config = Config(("Database:Provider", "InMemory"));
-        Assert.Throws<InvalidOperationException>(() => new ServiceCollection().AddInfrastructure(config, new TestEnvironment("Production")));
+        Assert.Throws<InvalidOperationException>(() => new ServiceCollection().AddEditorialContext(config, new TestEnvironment("Production")));
     }
 
     [Fact]
@@ -52,7 +52,7 @@ public sealed class ConfigurationSafetyTests
     {
         var config = Config(("Database:Provider", "Postgres"),
             ("ConnectionStrings:Database", "Host=db.remote.test;Database=community;Username=local_test"));
-        Assert.Throws<InvalidOperationException>(() => new ServiceCollection().AddInfrastructure(config, new TestEnvironment("Development")));
+        Assert.Throws<InvalidOperationException>(() => new ServiceCollection().AddEditorialContext(config, new TestEnvironment("Development")));
     }
 
     [Theory]
