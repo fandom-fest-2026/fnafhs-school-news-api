@@ -179,3 +179,5 @@ Editorial e Identidad y acceso tienen funcionalidad en esta versión. Comunidad,
 Los commits siguen Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `build:` y `chore:` según el cambio. Las integraciones de ramas usan `chore(gitflow): ...`. Las credenciales reales nunca forman parte de esos commits.
 
 El código de integración se publica en `develop` cuando se autoriza su revisión. `main` conserva la base estable hasta preparar una entrega. La API necesita alojamiento que ejecute .NET cuando se decida desplegar; GitHub Pages solo sirve el frontend estático. Subir el código no despliega la API ni cambia la base de datos.
+
+La [evaluación de hosting y ruta de despliegue](docs/deployment.md) explica qué contratar, qué puede conservarse en GitHub Pages, los costos separados de Supabase y los pasos pendientes para staging y producción.
