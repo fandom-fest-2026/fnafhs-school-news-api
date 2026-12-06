@@ -16,6 +16,8 @@ public static class IdentityAndAccessRegistration
         services.AddCommunityAuthentication(configuration, environment);
         services.AddAuthorizationBuilder().AddPolicy(ActorAccess.Policy,
             policy => policy.RequireAuthenticatedUser().RequireAssertion(context => ActorAccess.CanReview(context.User)));
+        services.AddAuthorizationBuilder().AddPolicy(ActorAccess.CommunityPolicy,
+            policy => policy.RequireAuthenticatedUser().RequireAssertion(context => ActorAccess.CanManageCommunity(context.User)));
         return services;
     }
 }

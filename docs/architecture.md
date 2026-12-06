@@ -10,15 +10,15 @@ Se reemplaza la distribución anterior de cuatro proyectos globales por un proye
 FnafhsSchoolNews.Api/
   Editorial/           Domain, Application, Infrastructure, Interfaces
   IdentityAndAccess/   Application, Infrastructure, Interfaces
-  Community/           alcance documentado, implementación pendiente
-  Departments/         alcance documentado, implementación pendiente
-  Bands/               alcance documentado, implementación pendiente
-  SeasonalEvents/      alcance propuesto, implementación pendiente
+  Community/           Domain, Application, Infrastructure, Interfaces
+  Departments/         Domain, Application, Infrastructure, Interfaces
+  Bands/               Domain, Application, Infrastructure, Interfaces
+  SeasonalEvents/      Domain, Infrastructure, Interfaces
   Shared/              Domain, Application, Infrastructure, Interfaces
   Program.cs
 ```
 
-Identidad delega las cuentas a Supabase: no se inventa un agregado vacío para completar cuatro carpetas. Los contextos pendientes cuentan con un README propio y recibirán capas cuando se implemente su comportamiento.
+Identidad delega las cuentas a Supabase: no se inventa un agregado vacío para completar cuatro carpetas. Community, Bands y Departments incorporan ahora sus casos de uso. SeasonalEvents sirve el catálogo público de la galería original sin añadir un calendario de apertura.
 
 ## Lenguaje del negocio y límites
 
@@ -28,14 +28,14 @@ Un bounded context delimita reglas y vocabulario propios. Un enlace del menú pu
 | --- | --- | --- | --- |
 | Editorial | Publicación, categoría, edición, autor, pendiente, revisión, aprobación y rechazo. Incluye Colabora y el periódico escolar. | Cuentas, afiliación a casas e integrantes de bandas. | Implementado para texto. |
 | IdentityAndAccess | Sesión, identidad validada, tokens y permisos administrados. | Perfil comunitario completo y reglas de publicación. | Implementado; falta probar con Supabase aislado. |
-| Community | Equipos HS como casas, pertenencia, personaje favorito y perfil/credencial. | Bandas y clubes. Visitar una casa nunca implica unirse. | Pendiente. |
-| Departments | Clubes de ciencias, computación, deportes, literatura, arte, teatro, etc.; participación y actividades. | Afiliación a una casa y composición de bandas. | Pendiente. |
-| Bands | Banda escolar del evento, liderazgo, integrantes, reclutamiento, género y roles musicales. | Casas y clubes generales. | Pendiente, separado aunque su enlace esté bajo Departamentos. |
-| SeasonalEvents | Especiales como Navidad, ventana de apertura y participación específica de temporada. | Noticias etiquetadas como evento y calendario editorial. | Límite propuesto; pendiente validar reglas e implementar. |
+| Community | Equipos HS como casas, pertenencia, personaje favorito y perfil/credencial. | Bandas y clubes. Visitar una casa nunca implica unirse. | Perfil y afiliación explícita implementados. |
+| Departments | Clubes de ciencias, computación, deportes, literatura, arte, teatro, etc.; participación y actividades. | Afiliación a una casa y composición de bandas. | Catálogo, solicitud y revisión implementados. |
+| Bands | Banda escolar del evento, liderazgo, integrantes, reclutamiento, género y roles musicales. | Casas y clubes generales. | Implementado: banda, roles, solicitud, revisión, salida y disolución. |
+| SeasonalEvents | Especiales como Navidad, ventana de apertura y participación específica de temporada. | Noticias etiquetadas como evento y calendario editorial. | Galería implementada; calendario y participación pendientes. |
 
 Colegio y Acerca son vistas informativas. Noticias, rumores, entrevistas, eventos, avisos, cartas, batallas y ships son categorías de Editorial. Una noticia sobre Navidad pertenece a Editorial; las reglas de apertura y participación de un especial pertenecerán a SeasonalEvents. Un departamento podrá publicar una noticia mediante un caso de uso de Editorial, sin escribir directamente en su repositorio.
 
-No se renombra navegación, se activa Navidad, se implanta i18n ni se modifica el frontend en este cambio.
+La web original no se modifica. Una nueva aplicación Vue consume los contextos; i18n, calendario y otras funciones heredadas siguen pendientes.
 
 ## Capas, contratos y composición
 
@@ -45,7 +45,7 @@ No se renombra navegación, se activa Navidad, se implanta i18n ni se modifica e
 - `Interfaces`: controladores REST, recursos y fachadas de integración. `ActorAccess` adapta claims ya verificados al contrato `Actor`.
 - `EditorialRegistration` e `IdentityAndAccessRegistration`: puntos de composición de cada módulo. `Program.cs` los invoca y configura HTTP.
 
-Editorial solo consume `IdentityAndAccess.Application.Contracts` y la fachada `IdentityAndAccess.Interfaces.ACL`. No consume el cliente Supabase, opciones JWT ni controlador de acceso. Identidad no depende de entidades o repositorios editoriales. `CanReview` forma parte del contrato de identidad actual; el caso de uso editorial sigue comprobándolo antes de revisar.
+Los contextos consumidores solo acceden a `IdentityAndAccess.Application.Contracts` y la fachada `IdentityAndAccess.Interfaces.ACL`. No consume el cliente Supabase, opciones JWT ni controlador de acceso. Identidad no depende de entidades o repositorios editoriales. `CanReview` forma parte del contrato de identidad actual; el caso de uso editorial sigue comprobándolo antes de revisar.
 
 `Shared` es un único hermano de los contextos, no un contexto de negocio. Alberga excepciones del protocolo común, validación de configuración y conversión de errores HTTP. No conoce agregados, repositorios ni servicios de los contextos. No se crea una entidad global `Group` para casas, bandas y clubes.
 
@@ -63,7 +63,7 @@ Supabase conserva las cuentas. La API comprueba firma, emisor, audiencia, vencim
 
 InMemory continúa como modo local temporal. PostgreSQL mantiene el mapeo de `public.articles`, sin crear tablas ni aplicar migraciones al arrancar. Las pruebas de mapeo no abren una conexión real. Antes de habilitar una base remota se requieren permisos mínimos, revisión del esquema y pruebas de integración aisladas.
 
-El frontend de referencia es `fandom-fest-2026/fnafhs-school-news`, consultado sin modificarlo. Continúa usando su conexión actual. Esta reorganización solo se integra en develop del repositorio API; no publica una versión estable, no despliega y no modifica Pages ni Supabase. La futura integración trasladará operaciones una por una y revisará también los accesos directos a la Data API.
+El frontend de referencia es `fandom-fest-2026/fnafhs-school-news`, actualizado localmente sin escribir al remoto. Continúa usando su conexión actual. La nueva aplicación `fnafhs-school-news-application` consume exclusivamente esta API. Esta reorganización solo se integra en develop del repositorio API; no publica una versión estable, no despliega y no modifica Pages ni Supabase. Los módulos nuevos usan documentos versionados y reservas exclusivas en tablas separadas, con repositorios por contexto. No se importan datos heredados ni se ejecuta SQL al arrancar. Consulta [la integración de la aplicación](application-integration.md) para los contratos, permisos y límites pendientes.
 
 ## Referencias
 

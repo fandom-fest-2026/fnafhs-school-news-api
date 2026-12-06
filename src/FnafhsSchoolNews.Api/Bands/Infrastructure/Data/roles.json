@@ -1,0 +1,364 @@
+[
+  {
+    "key": "voces",
+    "name": "Voces",
+    "roles": [
+      {
+        "key": "vocalista",
+        "icon": "🎤",
+        "name": "Vocalista principal"
+      },
+      {
+        "key": "coros",
+        "icon": "🎶",
+        "name": "Segunda voz / coros"
+      },
+      {
+        "key": "rapero",
+        "icon": "🎙️",
+        "name": "Rapero / MC"
+      },
+      {
+        "key": "beatboxer",
+        "icon": "🗣️",
+        "name": "Beatboxer"
+      }
+    ]
+  },
+  {
+    "key": "cuerdas",
+    "name": "Cuerdas",
+    "roles": [
+      {
+        "key": "guitarra_electrica",
+        "icon": "🎸",
+        "name": "Guitarrista eléctrico"
+      },
+      {
+        "key": "guitarra_acustica",
+        "icon": "🎸",
+        "name": "Guitarrista acústico"
+      },
+      {
+        "key": "guitarra_ritmica",
+        "icon": "🎸",
+        "name": "Guitarra rítmica"
+      },
+      {
+        "key": "bajista",
+        "icon": "🎸",
+        "name": "Bajista"
+      },
+      {
+        "key": "ukelele",
+        "icon": "🪕",
+        "name": "Ukelele"
+      },
+      {
+        "key": "banjo",
+        "icon": "🪕",
+        "name": "Banjo"
+      },
+      {
+        "key": "mandolina",
+        "icon": "🪕",
+        "name": "Mandolina"
+      },
+      {
+        "key": "charango",
+        "icon": "🪕",
+        "name": "Charango"
+      },
+      {
+        "key": "violin",
+        "icon": "🎻",
+        "name": "Violinista"
+      },
+      {
+        "key": "viola",
+        "icon": "🎻",
+        "name": "Violista"
+      },
+      {
+        "key": "violonchelo",
+        "icon": "🎻",
+        "name": "Violonchelista"
+      },
+      {
+        "key": "contrabajo",
+        "icon": "🎻",
+        "name": "Contrabajista"
+      },
+      {
+        "key": "arpa",
+        "icon": "🎼",
+        "name": "Arpista"
+      }
+    ]
+  },
+  {
+    "key": "teclas",
+    "name": "Teclas",
+    "roles": [
+      {
+        "key": "piano",
+        "icon": "🎹",
+        "name": "Pianista"
+      },
+      {
+        "key": "teclado",
+        "icon": "🎹",
+        "name": "Tecladista / sintetizador"
+      },
+      {
+        "key": "organo",
+        "icon": "🎹",
+        "name": "Organista"
+      },
+      {
+        "key": "acordeon",
+        "icon": "🪗",
+        "name": "Acordeonista"
+      },
+      {
+        "key": "melodica",
+        "icon": "🎹",
+        "name": "Melódica"
+      }
+    ]
+  },
+  {
+    "key": "vientos",
+    "name": "Vientos",
+    "roles": [
+      {
+        "key": "saxofon",
+        "icon": "🎷",
+        "name": "Saxofonista"
+      },
+      {
+        "key": "trompeta",
+        "icon": "🎺",
+        "name": "Trompetista"
+      },
+      {
+        "key": "trombon",
+        "icon": "🎺",
+        "name": "Trombonista"
+      },
+      {
+        "key": "tuba",
+        "icon": "🎺",
+        "name": "Tubista"
+      },
+      {
+        "key": "corno",
+        "icon": "📯",
+        "name": "Corno francés"
+      },
+      {
+        "key": "flauta",
+        "icon": "🪈",
+        "name": "Flautista (traversa)"
+      },
+      {
+        "key": "flauta_dulce",
+        "icon": "🪈",
+        "name": "Flauta dulce"
+      },
+      {
+        "key": "zampona",
+        "icon": "🪈",
+        "name": "Zampoña / quena"
+      },
+      {
+        "key": "ocarina",
+        "icon": "🪈",
+        "name": "Ocarina"
+      },
+      {
+        "key": "clarinete",
+        "icon": "🎶",
+        "name": "Clarinetista"
+      },
+      {
+        "key": "oboe",
+        "icon": "🎶",
+        "name": "Oboísta"
+      },
+      {
+        "key": "fagot",
+        "icon": "🎶",
+        "name": "Fagotista"
+      },
+      {
+        "key": "armonica",
+        "icon": "🎶",
+        "name": "Armonicista"
+      },
+      {
+        "key": "gaita",
+        "icon": "🎶",
+        "name": "Gaitero"
+      }
+    ]
+  },
+  {
+    "key": "percusion",
+    "name": "Percusión",
+    "roles": [
+      {
+        "key": "bateria",
+        "icon": "🥁",
+        "name": "Baterista"
+      },
+      {
+        "key": "percusion",
+        "icon": "🥁",
+        "name": "Percusionista"
+      },
+      {
+        "key": "cajon",
+        "icon": "🥁",
+        "name": "Cajonero"
+      },
+      {
+        "key": "bongos",
+        "icon": "🥁",
+        "name": "Bongosero"
+      },
+      {
+        "key": "congas",
+        "icon": "🥁",
+        "name": "Conguero"
+      },
+      {
+        "key": "timbales",
+        "icon": "🥁",
+        "name": "Timbalero"
+      },
+      {
+        "key": "pandereta",
+        "icon": "🪘",
+        "name": "Panderetero"
+      },
+      {
+        "key": "maracas",
+        "icon": "🪇",
+        "name": "Maraquero"
+      },
+      {
+        "key": "xilofono",
+        "icon": "🎼",
+        "name": "Xilófono / marimba"
+      },
+      {
+        "key": "vibrafono",
+        "icon": "🎼",
+        "name": "Vibráfono / glockenspiel"
+      },
+      {
+        "key": "campanas",
+        "icon": "🔔",
+        "name": "Campanas / cencerro"
+      },
+      {
+        "key": "platillos",
+        "icon": "🥁",
+        "name": "Platillos"
+      },
+      {
+        "key": "castanuelas",
+        "icon": "🪘",
+        "name": "Castañuelas"
+      },
+      {
+        "key": "triangulo",
+        "icon": "🔺",
+        "name": "Triangulista"
+      }
+    ]
+  },
+  {
+    "key": "creacion",
+    "name": "Electrónica y creación",
+    "roles": [
+      {
+        "key": "dj",
+        "icon": "🎧",
+        "name": "DJ"
+      },
+      {
+        "key": "productor",
+        "icon": "🎛️",
+        "name": "Productor musical"
+      },
+      {
+        "key": "sampler",
+        "icon": "🎛️",
+        "name": "Sampler / pads"
+      },
+      {
+        "key": "compositor",
+        "icon": "✍️",
+        "name": "Compositor / letrista"
+      },
+      {
+        "key": "arreglista",
+        "icon": "🎼",
+        "name": "Arreglista"
+      }
+    ]
+  },
+  {
+    "key": "escena",
+    "name": "Escena y equipo",
+    "roles": [
+      {
+        "key": "manager",
+        "icon": "📋",
+        "name": "Director / mánager"
+      },
+      {
+        "key": "coreografo",
+        "icon": "💃",
+        "name": "Coreógrafo / bailarín"
+      },
+      {
+        "key": "presentador",
+        "icon": "🎩",
+        "name": "Presentador / showman"
+      },
+      {
+        "key": "mascota",
+        "icon": "🐻",
+        "name": "Mascota / animatrónico del show"
+      },
+      {
+        "key": "sonido",
+        "icon": "🔊",
+        "name": "Técnico de sonido"
+      },
+      {
+        "key": "luces",
+        "icon": "💡",
+        "name": "Luces y escenario"
+      },
+      {
+        "key": "vestuario",
+        "icon": "🧵",
+        "name": "Vestuario y estilismo"
+      },
+      {
+        "key": "video",
+        "icon": "📸",
+        "name": "Fotografía y video"
+      },
+      {
+        "key": "promocion",
+        "icon": "📣",
+        "name": "Redes y promoción"
+      }
+    ]
+  }
+]

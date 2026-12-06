@@ -14,9 +14,17 @@ public sealed class ArticlesController(ArticleService service) : ControllerBase
 {
     [HttpGet]
     [AllowAnonymous]
-    public async Task<IActionResult> Feed(CancellationToken ct, string? category = null, int offset = 0, int limit = 20)
+    public async Task<IActionResult> Feed(CancellationToken ct, string? category = null, int offset = 0, int limit = 20,
+        string? q = null, string? day = null, DateOnly? date = null)
     {
-        var page = await service.FeedAsync(category, offset, limit, ct);
+        var page = await service.SearchFeedAsync(category, q, day, date, offset, limit, ct);
+        return Ok(new { items = page.Items.Select(ArticleResource.From), page.Total, page.Offset, page.Limit });
+    }
+
+    [HttpGet("pending"), Authorize(Policy = ActorAccess.Policy)]
+    public async Task<IActionResult> Pending(CancellationToken ct, int offset = 0, int limit = 20)
+    {
+        var page = await service.PendingAsync(ActorAccess.Actor(User)!, offset, limit, ct);
         return Ok(new { items = page.Items.Select(ArticleResource.From), page.Total, page.Offset, page.Limit });
     }
 

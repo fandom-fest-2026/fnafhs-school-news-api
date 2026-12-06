@@ -1,9 +1,5 @@
 # Bandas escolares
 
-Límite identificado, todavía sin implementación en la API.
+Bandas del evento independientes de casas y clubes. Incluye géneros, 64 roles en siete familias, creación, edición, solicitud, aceptación/rechazo, salida y disolución. Una persona solo puede estar en una banda; la aceptación y la reserva exclusiva se guardan atómicamente.
 
-Una banda musical del evento tiene liderazgo, integrantes, capacidad, reclutamiento, géneros y roles. No equivale a una casa de Equipos HS ni a un club escolar. La taxonomía de roles distinguirá familia de rol e instrumento o especialidad; por ejemplo, Cuerdas y Bajista.
-
-La creación, ingreso, salida y edición serán acciones explícitas y autorizadas. Consultar una banda no cambiará su membresía. La validación del formulario y su conservación al cerrar se abordarán cuando se integre el frontend.
-
-Las capas Domain, Application, Infrastructure e Interfaces se añadirán con sus casos de uso. No se agregan endpoints, tablas ni migraciones en esta reorganización.
+Solo el líder edita, revisa o disuelve. Las solicitudes son privadas para líder y solicitante. Todos los cambios requieren versión. Los modelos, reglas, repositorios, casos de uso e interfaces permanecen dentro del contexto.

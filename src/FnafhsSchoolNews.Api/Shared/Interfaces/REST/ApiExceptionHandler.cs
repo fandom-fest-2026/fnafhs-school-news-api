@@ -12,7 +12,7 @@ public sealed class ApiExceptionHandler(IProblemDetailsService problems, ILogger
         var (status, title) = exception switch
         {
             DomainException => (400, exception.Message),
-            NotFoundException => (404, "No se encontró la publicación."),
+            NotFoundException => (404, "No se encontró el recurso solicitado."),
             ForbiddenException => (403, "No tienes permiso para realizar esta acción."),
             ConflictException => (409, exception.Message),
             InvalidCredentialsException => (401, "No se pudo validar el acceso. Revisa tus credenciales o sesión."),
