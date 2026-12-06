@@ -94,6 +94,26 @@ Crea un archivo ignorado por Git en `src/FnafhsSchoolNews.Api/appsettings.Local.
 
 La URL se usa tanto para Auth como para el emisor y las claves públicas JWKS. Esta versión acepta proyectos con claves asimétricas RS256 o ES256; un proyecto antiguo que todavía use HS256 necesita una decisión de integración aparte. No pegues una clave secreta, una contraseña de base de datos o un token de usuario en los archivos versionados.
 
+### Marcadores de configuración
+
+Los archivos [.env.example](.env.example) y [config/appsettings.Local.example.json](config/appsettings.Local.example.json) usan **`UPC 123`** como marcador localizable con Ctrl+F. No es una contraseña funcional. Sustituye cada aparición por el dato correspondiente; la API rechaza el arranque si ese marcador aparece en la configuración activa.
+
+Para configurar el acceso local, copia el ejemplo JSON a `src/FnafhsSchoolNews.Api/appsettings.Local.json` y edítalo antes de iniciar. Si todavía no tienes los datos de un proyecto de pruebas, no copies el ejemplo: la configuración inicial vacía permite revisar el modo temporal.
+
+Los `.env` no se cargan automáticamente. En un hosting, introduce las variables en su panel de configuración. El `.env` real y el JSON local están ignorados por Git, excluidos del contexto Docker y fuera del paquete de publicación; solo se versionan los ejemplos con marcadores. No coloques credenciales reales en `appsettings.json`.
+
+### Paquete e imagen de la API
+
+El [Dockerfile](Dockerfile) compila y publica la API para .NET 10; la imagen final ejecuta el proceso como usuario sin privilegios y escucha en el puerto 8080. No incluye credenciales. Para construirlo en un equipo con Docker en funcionamiento:
+
+```sh
+docker build -t fnafhs-school-news-api .
+```
+
+Arrancar en Production requiere completar las variables del ejemplo y una base preparada. El contenedor no crea tablas ni aplica migraciones. Proporcionar un `.env` real mediante `docker run --env-file` carga las variables en el proceso; no copia el archivo a la imagen. No ejecutes el ejemplo sin reemplazar primero los marcadores.
+
+El hosting debe proporcionar HTTPS. Si un proxy termina HTTPS y reenvía HTTP al contenedor, configura sus IPs de confianza en `ReverseProxy__KnownProxies__0`, etc. La API solo procesa cabeceras reenviadas de proxies de confianza; no acepta cualquier dirección. El endpoint `/health/live` admite la comprobación HTTP interna de disponibilidad. Configura `AllowedHosts` con el dominio de la API y `Cors__AllowedOrigins__0` con el origen exacto del frontend. El plan concreto de hosting y sus direcciones de proxy se revisan antes de desplegar.
+
 La configuración en Development rechaza expresamente la dirección del proyecto de producción que usa actualmente el frontend. Fuera de Development y Testing, el servidor exige Supabase configurado y rechaza InMemory. No se ha cambiado la configuración de ningún proyecto remoto.
 
 ### Acceso y sesiones
@@ -156,4 +176,6 @@ Editorial e Identidad y acceso tienen funcionalidad en esta versión. Comunidad,
 - `codex/feature/api-foundation`: rama de trabajo para esta primera implementación, integrada en develop al terminar las comprobaciones.
 - Funciones posteriores: ramas desde `develop`, revisión y posterior integración. Una entrega estable se prepara antes de pasar a `main`.
 
-No se ha publicado ninguna rama ni cambiado la rama de GitHub Pages. La API necesita alojamiento que ejecute .NET cuando se decida desplegar; GitHub Pages solo sirve el frontend estático.
+Los commits siguen Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `build:` y `chore:` según el cambio. Las integraciones de ramas usan `chore(gitflow): ...`. Las credenciales reales nunca forman parte de esos commits.
+
+El código de integración se publica en `develop` cuando se autoriza su revisión. `main` conserva la base estable hasta preparar una entrega. La API necesita alojamiento que ejecute .NET cuando se decida desplegar; GitHub Pages solo sirve el frontend estático. Subir el código no despliega la API ni cambia la base de datos.

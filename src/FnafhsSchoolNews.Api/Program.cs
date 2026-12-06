@@ -1,15 +1,18 @@
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
+using System.Net;
 using FnafhsSchoolNews.Api.IdentityAndAccess;
 using FnafhsSchoolNews.Api.Shared;
 using FnafhsSchoolNews.Application.Editorial;
 using FnafhsSchoolNews.Infrastructure;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.HttpOverrides;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 // Environment variables remain the final override. This ignored file is local only.
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true).AddEnvironmentVariables();
+ConfigurationSafety.RejectPlaceholders(builder.Configuration);
 builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow);
 builder.Services.AddProblemDetails();
@@ -19,6 +22,18 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<ArticleService>();
 builder.Services.AddInfrastructure(builder.Configuration, builder.Environment);
 builder.Services.AddCommunityAuthentication(builder.Configuration, builder.Environment);
+builder.Services.AddHttpsRedirection(options => options.HttpsPort = 443);
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.ForwardLimit = 1;
+    foreach (var address in builder.Configuration.GetSection("ReverseProxy:KnownProxies").Get<string[]>() ?? [])
+    {
+        if (!IPAddress.TryParse(address, out var proxy) || proxy.Equals(IPAddress.Any) || proxy.Equals(IPAddress.IPv6Any))
+            throw new InvalidOperationException("ReverseProxy:KnownProxies debe contener direcciones IP concretas.");
+        options.KnownProxies.Add(proxy);
+    }
+});
 
 var origins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 if (origins.Any(origin => origin == "*")) throw new InvalidOperationException("Configura orígenes CORS explícitos.");
@@ -44,6 +59,7 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+app.UseForwardedHeaders();
 app.UseExceptionHandler();
 app.Use(async (context, next) =>
 {
@@ -56,7 +72,7 @@ app.Use(async (context, next) =>
 if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"))
 {
     app.UseHsts();
-    app.UseHttpsRedirection();
+    app.UseWhen(context => context.Request.Path != "/health/live", branch => branch.UseHttpsRedirection());
 }
 app.UseCors();
 app.UseRateLimiter();

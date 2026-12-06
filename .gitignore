@@ -13,3 +13,7 @@
 appsettings.Local.json
 **/appsettings.Local.json
 coverage/
+*.pfx
+*.p12
+*.key
+*.pem
