@@ -9,6 +9,7 @@ using FnafhsSchoolNews.Api.Community;
 using FnafhsSchoolNews.Api.Bands;
 using FnafhsSchoolNews.Api.Departments;
 using FnafhsSchoolNews.Api.SeasonalEvents;
+using FnafhsSchoolNews.Api.Kiosk;
 using FnafhsSchoolNews.Api.Shared.Infrastructure.Persistence;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -31,6 +32,7 @@ builder.Services.AddCommunityContext();
 builder.Services.AddBandsContext();
 builder.Services.AddDepartmentsContext();
 builder.Services.AddSeasonalEventsContext();
+builder.Services.AddKioskContext();
 builder.Services.AddHttpsRedirection(options => options.HttpsPort = 443);
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {

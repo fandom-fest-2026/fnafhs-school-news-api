@@ -8,7 +8,7 @@ public sealed class ArchitectureTests
 {
     private const string Root = "FnafhsSchoolNews.Api";
     private static readonly string[] Contexts =
-        ["Editorial", "IdentityAndAccess", "Community", "Departments", "Bands", "SeasonalEvents"];
+        ["Editorial", "IdentityAndAccess", "Community", "Departments", "Bands", "SeasonalEvents", "Kiosk"];
 
     [Theory]
     [InlineData("Editorial.Domain")]
@@ -16,12 +16,14 @@ public sealed class ArchitectureTests
     [InlineData("Bands.Domain")]
     [InlineData("Departments.Domain")]
     [InlineData("SeasonalEvents.Domain")]
+    [InlineData("Kiosk.Domain")]
     [InlineData("Shared.Domain")]
     [InlineData("Editorial.Application")]
     [InlineData("IdentityAndAccess.Application")]
     [InlineData("Community.Application")]
     [InlineData("Bands.Application")]
     [InlineData("Departments.Application")]
+    [InlineData("Kiosk.Application")]
     [InlineData("Shared.Application")]
     public void Inner_layers_do_not_depend_on_adapters_or_frameworks(string layer)
     {
@@ -45,6 +47,7 @@ public sealed class ArchitectureTests
     [InlineData("Bands")]
     [InlineData("Departments")]
     [InlineData("SeasonalEvents")]
+    [InlineData("Kiosk")]
     [InlineData("Shared")]
     public void Contexts_only_use_the_explicit_identity_contracts_across_boundaries(string context)
     {
@@ -66,6 +69,7 @@ public sealed class ArchitectureTests
     [InlineData("Bands")]
     [InlineData("Departments")]
     [InlineData("SeasonalEvents")]
+    [InlineData("Kiosk")]
     public void Infrastructure_does_not_call_http_controllers(string context) =>
         AssertArchitecture(Types.InAssembly(typeof(Article).Assembly).That()
             .ResideInNamespace($"{Root}.{context}.Infrastructure").ShouldNot()

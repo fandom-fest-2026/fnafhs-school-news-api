@@ -25,8 +25,9 @@ public sealed class CommunityIntegrationTests
         Assert.Equal(7, (await Json(await visitor.GetAsync("/api/v1/departments"))).GetArrayLength());
         var roles = await Json(await visitor.GetAsync("/api/v1/bands/catalog"));
         Assert.Equal(7, roles.GetProperty("families").GetArrayLength());
-        var gallery = await Json(await visitor.GetAsync("/api/v1/specials/christmas"));
-        Assert.Equal(38, gallery.GetProperty("photos").GetArrayLength());
+        var availability = await Json(await visitor.GetAsync("/api/v1/specials/christmas/status"));
+        Assert.True(availability.GetProperty("isLocked").GetBoolean());
+        Assert.Equal(HttpStatusCode.Locked, (await visitor.GetAsync("/api/v1/specials/christmas")).StatusCode);
         await user.PutAsJsonAsync("/api/v1/community/me", Profile());
         await user.GetAsync("/api/v1/community/houses"); await user.GetAsync("/api/v1/departments");
         var own = await Json(await user.GetAsync("/api/v1/community/me"));
