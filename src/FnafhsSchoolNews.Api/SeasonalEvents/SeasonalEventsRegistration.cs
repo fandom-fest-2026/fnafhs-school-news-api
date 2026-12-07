@@ -5,5 +5,7 @@ namespace FnafhsSchoolNews.Api.SeasonalEvents;
 
 public static class SeasonalEventsRegistration
 {
-    public static IServiceCollection AddSeasonalEventsContext(this IServiceCollection services) => services.AddSingleton<ISeasonalGalleryCatalog, SeasonalGalleryCatalog>();
+    public static IServiceCollection AddSeasonalEventsContext(this IServiceCollection services) => services
+        .AddSingleton(provider => new SeasonalAccessPolicy(provider.GetRequiredService<IConfiguration>().GetValue<bool>("SeasonalEvents:Christmas:Enabled")))
+        .AddSingleton<ISeasonalGalleryCatalog, SeasonalGalleryCatalog>();
 }

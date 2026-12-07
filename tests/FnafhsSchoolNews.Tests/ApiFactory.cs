@@ -11,7 +11,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace FnafhsSchoolNews.Tests;
 
-public sealed class ApiFactory : WebApplicationFactory<Program>
+public sealed class ApiFactory(bool christmasEnabled = false) : WebApplicationFactory<Program>
 {
     public const string Issuer = "https://identity.test/auth/v1";
     private readonly RSA _rsa = RSA.Create(2048);
@@ -21,7 +21,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         builder.UseEnvironment("Testing");
         builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["Database:Provider"] = "InMemory", ["Supabase:Url"] = "", ["Supabase:PublishableKey"] = ""
+            ["Database:Provider"] = "InMemory", ["Supabase:Url"] = "", ["Supabase:PublishableKey"] = "",
+            ["SeasonalEvents:Christmas:Enabled"] = christmasEnabled.ToString()
         }));
         builder.ConfigureServices(services => services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
         {

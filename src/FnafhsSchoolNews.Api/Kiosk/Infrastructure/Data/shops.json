@@ -1,0 +1,5 @@
+[
+  { "slug": "tienda-01", "name": "Tienda 01", "description": "Un espacio para una tienda de nuestra comunidad.", "isPlaceholder": true },
+  { "slug": "tienda-02", "name": "Tienda 02", "description": "Un espacio para una tienda de nuestra comunidad.", "isPlaceholder": true },
+  { "slug": "tienda-03", "name": "Tienda 03", "description": "Un espacio para una tienda de nuestra comunidad.", "isPlaceholder": true }
+]

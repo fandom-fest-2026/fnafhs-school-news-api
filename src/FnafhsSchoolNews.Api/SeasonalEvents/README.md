@@ -1,5 +1,7 @@
 # Especiales de temporada
 
-La API sirve la galería pública que ya existe en navidad2026.js: 38 fotos y 21 videos. La nueva aplicación permite categorías y reproducción de video por acción del usuario.
+Navidad está bloqueada por defecto. GET /api/v1/specials/christmas/status devuelve únicamente estado y mensaje; GET /api/v1/specials/christmas devuelve 423 mientras está cerrada, sin fotos, videos ni enlaces de medios.
 
-No se inventa una fecha de apertura, se altera el calendario ni se activa reproducción automática. Las reglas futuras de elegibilidad y participación se implementarán cuando estén definidas. Las noticias sobre Navidad siguen perteneciendo a Editorial.
+La galería original de 38 imágenes y 21 videos permanece conservada. Solo SeasonalEvents:Christmas:Enabled=true, configurado expresamente en el servidor, permite servirla. La interfaz permanece cerrada si no puede comprobar la disponibilidad. No hay contraseña ni fecha de apertura nueva.
+
+Las noticias sobre Navidad siguen perteneciendo a Editorial. Esta configuración solo afecta a la API y aplicación nuevas; no modifica el sitio original ni Supabase.

@@ -13,6 +13,7 @@ FnafhsSchoolNews.Api/
   Community/           Domain, Application, Infrastructure, Interfaces
   Departments/         Domain, Application, Infrastructure, Interfaces
   Bands/               Domain, Application, Infrastructure, Interfaces
+  Kiosk/               Domain, Application, Infrastructure, Interfaces
   SeasonalEvents/      Domain, Infrastructure, Interfaces
   Shared/              Domain, Application, Infrastructure, Interfaces
   Program.cs
@@ -31,11 +32,13 @@ Un bounded context delimita reglas y vocabulario propios. Un enlace del menú pu
 | Community | Equipos HS como casas, pertenencia, personaje favorito y perfil/credencial. | Bandas y clubes. Visitar una casa nunca implica unirse. | Perfil y afiliación explícita implementados. |
 | Departments | Clubes de ciencias, computación, deportes, literatura, arte, teatro, etc.; participación y actividades. | Afiliación a una casa y composición de bandas. | Catálogo, solicitud y revisión implementados. |
 | Bands | Banda escolar del evento, liderazgo, integrantes, reclutamiento, género y roles musicales. | Casas y clubes generales. | Implementado: banda, roles, solicitud, revisión, salida y disolución. |
-| SeasonalEvents | Especiales como Navidad, ventana de apertura y participación específica de temporada. | Noticias etiquetadas como evento y calendario editorial. | Galería implementada; calendario y participación pendientes. |
+| SeasonalEvents | Especiales como Navidad, ventana de apertura y participación específica de temporada. | Noticias etiquetadas como evento y calendario editorial. | Disponibilidad y galería bloqueada por defecto; calendario pendiente. |
 
 Colegio y Acerca son vistas informativas. Noticias, rumores, entrevistas, eventos, avisos, cartas, batallas y ships son categorías de Editorial. Una noticia sobre Navidad pertenece a Editorial; las reglas de apertura y participación de un especial pertenecerán a SeasonalEvents. Un departamento podrá publicar una noticia mediante un caso de uso de Editorial, sin escribir directamente en su repositorio.
 
 La web original no se modifica. Una nueva aplicación Vue consume los contextos; i18n, calendario y otras funciones heredadas siguen pendientes.
+
+Kiosk delimita tienda y catálogo de forma independiente: directorio público y catálogo por slug, con espacios provisionales sin productos. Su repositorio de lectura se carga desde JSON local; no cambia la base de datos.
 
 ## Capas, contratos y composición
 
